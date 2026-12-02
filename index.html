@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><title>Shifts</title><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon type=image/png sizes=192x192 href=icon-192.png><link rel=manifest href=manifest.webmanifest><meta name=theme-color content="#07090a"><meta name=apple-mobile-web-app-title content=Shifts><meta name=robots content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1">
-<style>
+<style>@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap");
 
 
@@ -10,7 +10,22 @@ h1{font-size:30px;font-weight:300;margin:6px 0 18px}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
 .tabs b{font-weight:500;font-size:12px;padding:7px 14px;border-radius:99px;border:1px solid #1d2a2a;color:#7d9490}
 .tabs b.on{background:#2fd1bd;color:#04110f;border-color:#2fd1bd}
-.nav{display:flex;gap:6px;align-items:center;margin-bottom:6px}.nav button{width:42px;height:38px;border-radius:12px;border:1px solid #1d2a2a;background:#0d1112;color:#2fd1bd;font:500 18px Q}.nav .cur{flex:1;height:38px;border-radius:12px;background:#2fd1bd;color:#04110f;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}.hint{font-size:10px;letter-spacing:.14em;color:#3e524f;margin-bottom:14px;text-align:center}.today{border:1px solid #1d3a37;background:linear-gradient(135deg,#0d1b1a,#0a1010);border-radius:18px;padding:16px;margin-bottom:18px}
+.nav{display:flex;gap:6px;align-items:center;margin-bottom:6px}.nav button{width:42px;height:38px;border-radius:12px;border:1px solid #1d2a2a;background:#0d1112;color:#2fd1bd;font:500 18px Q}.nav .cur{flex:1;height:38px;border-radius:12px;background:#2fd1bd;color:#04110f;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}.hint{font-size:10px;letter-spacing:.14em;color:#3e524f;margin-bottom:14px;text-align:center}.cur{cursor:pointer}.cur i{font-style:normal;margin-left:8px;font-size:11px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.tb{font:500 12px Q;color:#2fd1bd;border:1px solid #1f5a53;background:#0d1b1a;border-radius:99px;padding:8px 14px;margin-bottom:18px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none}.ov.on{display:block}
+.sh{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#0c1110;border-top:1px solid #1f3a37;border-radius:26px 26px 0 0;padding:12px 16px 26px;transform:translateY(105%);transition:.25s}
+.ov.on .sh{transform:none}
+.gr{width:40px;height:4px;border-radius:9px;background:#26403d;margin:0 auto 14px}
+.yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.yr button{width:42px;height:38px;border-radius:12px;border:1px solid #1d2a2a;background:#0d1112;color:#2fd1bd;font:500 18px Q}
+.yr b{font-size:24px;font-weight:300}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mg button{height:52px;border-radius:14px;border:1px solid #1a2626;background:#0d1112;color:#b9ccc8;font:500 15px Q}
+.mg button.sel{background:#2fd1bd;color:#04110f;border-color:#2fd1bd;font-weight:700}
+.mg button.now:not(.sel){border-color:#fff;color:#fff}
+.go{display:flex;gap:8px;margin-top:14px}.go button{flex:1;height:46px;border-radius:14px;font:500 14px Q;border:1px solid #1f5a53;background:#0d1b1a;color:#2fd1bd}
+.today{border:1px solid #1d3a37;background:linear-gradient(135deg,#0d1b1a,#0a1010);border-radius:18px;padding:16px;margin-bottom:18px}
 .today small{font-size:11px;letter-spacing:.2em;color:#7d9490}
 .today div{font-size:26px;margin-top:6px}.today em{font-style:normal;color:#2fd1bd;font-weight:500}
 .today p{font-size:13px;color:#7d9490;margin-top:4px}
@@ -27,13 +42,13 @@ h1{font-size:30px;font-weight:300;margin:6px 0 18px}
 .lg s{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;text-decoration:none}
 .f{margin-top:22px;font-size:10px;color:#3e524f;letter-spacing:.12em}
 </style>
-<div class=k>WORK DAYS</div><h1>My Shifts</h1>
-<div class=nav><button data-s="-12">«</button><button data-s="-1">‹</button><div class=cur id=cur title="Back to today">Dec 2026</div><button data-s="1">›</button><button data-s="12">»</button></div><div class=hint>‹ › MONTH · « » YEAR · TAP MONTH FOR TODAY</div>
+<div class=k>WORK DAYS</div><div class=top><h1>My Shifts</h1><button class=tb id=tb>Today</button></div>
+<div class=nav><button data-s="-12">«</button><button data-s="-1">‹</button><div class=cur id=cur title="Back to today">Dec 2026</div><button data-s="1">›</button><button data-s="12">»</button></div><div class=hint>‹ › MONTH · « » YEAR · TAP MONTH TO JUMP</div>
 <div class=today><small id=ts></small><div id=tt></div><p id=tn></p></div>
 <div class=mh><span id=mt></span><i id=mc></i></div>
 <div class=g id=g></div>
 <div class=lg><span><s style="background:#2fd1bd"></s>Morning</span><span><s style="background:#8b8cff"></s>Night</span><span><s style="background:#2a3a38"></s>Off</span></div>
-<div class=f>CYCLE: MORNING · NIGHT · OFF · OFF</div>
+<div class=ov id=ov><div class=sh><div class=gr></div><div class=yr><button id=yp>‹</button><b id=yl></b><button id=yn>›</button></div><div class=mg id=mg></div><div class=go><button id=gt>Go to today</button></div></div></div><div class=f>CYCLE: MORNING · NIGHT · OFF · OFF</div>
 <script>
 const g=document.getElementById('g'),A=Date.UTC(2026,10,20),MN=['January','February','March','April','May','June','July','August','September','October','November','December'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const kind=(y,m,d)=>((Math.round((Date.UTC(y,m,d)-A)/864e5)%4)+4)%4;
@@ -46,7 +61,7 @@ document.getElementById('ts').textContent='TODAY · '+lbl(T.y,T.m,T.d).toUpperCa
 document.getElementById('tt').innerHTML=k<2?'<em>'+nm(k)+'</em> shift':'<em>Off</em> today';
 document.getElementById('tn').textContent='Tomorrow: '+(n<2?nm(n)+' shift':'Off');}
 function render(){
-document.getElementById('cur').textContent=MN[M].slice(0,3)+' '+Y;
+document.getElementById('cur').innerHTML=MN[M].slice(0,3)+' '+Y+' <i>▾</i>';
 document.getElementById('mt').textContent=MN[M]+' '+Y;
 let h='';'Sat Sun Mon Tue Wed Thu Fri'.split(' ').forEach(x=>h+='<div class=w>'+x+'</div>');
 const first=new Date(Date.UTC(Y,M,1)).getUTCDay(),off=(first+1)%7,dim=new Date(Date.UTC(Y,M+1,0)).getUTCDate();
@@ -54,6 +69,13 @@ for(let i=0;i<off;i++)h+='<div></div>';let c=[0,0,0];
 for(let d=1;d<=dim;d++){const k=kind(Y,M,d);c[k<2?k:2]++;const t=Y==T.y&&M==T.m&&d==T.d;h+='<div class="d '+(k==0?'m':k==1?'n':'')+(t?' t':'')+'">'+d+'<u></u></div>'}
 g.innerHTML=h;document.getElementById('mc').textContent=c[0]+' morning · '+c[1]+' night · '+c[2]+' off';}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const t=Y*12+M+ +b.dataset.s;Y=Math.floor(t/12);M=t%12;render()});
-document.getElementById('cur').onclick=()=>{Y=T.y;M=T.m;render()};
+let PY=Y;const ov=document.getElementById('ov');
+function pk(){document.getElementById('yl').textContent=PY;const mg=document.getElementById('mg');mg.innerHTML=MN.map((n,i)=>'<button data-m='+i+' class="'+(PY==Y&&i==M?'sel ':'')+(PY==T.y&&i==T.m?'now':'')+'">'+n.slice(0,3)+'</button>').join('');}
+const open=()=>{PY=Y;pk();ov.classList.add('on')},close=()=>ov.classList.remove('on');
+document.getElementById('cur').onclick=open;ov.onclick=e=>{if(e.target==ov)close()};
+document.getElementById('yp').onclick=()=>{PY--;pk()};document.getElementById('yn').onclick=()=>{PY++;pk()};
+document.getElementById('mg').onclick=e=>{const m=e.target.dataset.m;if(m!=null){Y=PY;M=+m;render();close()}};
+const gt=()=>{Y=T.y;M=T.m;render();close()};document.getElementById('gt').onclick=gt;document.getElementById('tb').onclick=gt;
+
 today();render();
 </script>
