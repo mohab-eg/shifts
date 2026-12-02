@@ -1,0 +1,59 @@
+<!doctype html><meta charset=utf-8><title>Shifts</title><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon type=image/png sizes=192x192 href=icon-192.png><link rel=manifest href=manifest.webmanifest><meta name=theme-color content="#07090a"><meta name=apple-mobile-web-app-title content=Shifts><meta name=robots content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&display=swap");
+
+
+*{box-sizing:border-box;margin:0}
+html{background:#07090a}body{margin:0 auto;max-width:480px;background:#07090a;color:#e6f1ef;font-family:Q,sans-serif;font-weight:300;padding:22px 16px}
+.k{font-size:11px;letter-spacing:.28em;color:#2fd1bd;font-weight:500}
+h1{font-size:30px;font-weight:300;margin:6px 0 18px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs b{font-weight:500;font-size:12px;padding:7px 14px;border-radius:99px;border:1px solid #1d2a2a;color:#7d9490}
+.tabs b.on{background:#2fd1bd;color:#04110f;border-color:#2fd1bd}
+.nav{display:flex;gap:6px;align-items:center;margin-bottom:6px}.nav button{width:42px;height:38px;border-radius:12px;border:1px solid #1d2a2a;background:#0d1112;color:#2fd1bd;font:500 18px Q}.nav .cur{flex:1;height:38px;border-radius:12px;background:#2fd1bd;color:#04110f;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}.hint{font-size:10px;letter-spacing:.14em;color:#3e524f;margin-bottom:14px;text-align:center}.today{border:1px solid #1d3a37;background:linear-gradient(135deg,#0d1b1a,#0a1010);border-radius:18px;padding:16px;margin-bottom:18px}
+.today small{font-size:11px;letter-spacing:.2em;color:#7d9490}
+.today div{font-size:26px;margin-top:6px}.today em{font-style:normal;color:#2fd1bd;font-weight:500}
+.today p{font-size:13px;color:#7d9490;margin-top:4px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.mh span{font-size:20px;font-weight:500}.mh i{font-style:normal;color:#7d9490;font-size:13px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.w{font-size:10px;color:#4f6662;text-align:center;letter-spacing:.1em;padding-bottom:3px}
+.d{aspect-ratio:1/1.12;border-radius:11px;background:#0d1112;border:1px solid #131b1b;padding:5px 0;text-align:center;font-size:13px;color:#5d7571;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.d u{width:6px;height:6px;border-radius:50%;background:transparent;text-decoration:none;display:block}
+.m{background:#0e2523;border-color:#1f5a53;color:#e6f1ef}.m u{background:#2fd1bd}
+.n{background:#14142b;border-color:#33366b;color:#e6f1ef}.n u{background:#8b8cff}
+.t{outline:1.5px solid #fff;outline-offset:1px}
+.lg{display:flex;gap:16px;margin-top:16px;font-size:12px;color:#7d9490}
+.lg s{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;text-decoration:none}
+.f{margin-top:22px;font-size:10px;color:#3e524f;letter-spacing:.12em}
+</style>
+<div class=k>WORK DAYS</div><h1>My Shifts</h1>
+<div class=nav><button data-s="-12">«</button><button data-s="-1">‹</button><div class=cur id=cur title="Back to today">Dec 2026</div><button data-s="1">›</button><button data-s="12">»</button></div><div class=hint>‹ › MONTH · « » YEAR · TAP MONTH FOR TODAY</div>
+<div class=today><small id=ts></small><div id=tt></div><p id=tn></p></div>
+<div class=mh><span id=mt></span><i id=mc></i></div>
+<div class=g id=g></div>
+<div class=lg><span><s style="background:#2fd1bd"></s>Morning</span><span><s style="background:#8b8cff"></s>Night</span><span><s style="background:#2a3a38"></s>Off</span></div>
+<div class=f>CYCLE: MORNING · NIGHT · OFF · OFF</div>
+<script>
+const g=document.getElementById('g'),A=Date.UTC(2026,10,20),MN=['January','February','March','April','May','June','July','August','September','October','November','December'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const kind=(y,m,d)=>((Math.round((Date.UTC(y,m,d)-A)/864e5)%4)+4)%4;
+const nm=k=>k==0?'Morning':k==1?'Night':'Off';
+const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date()).split('-').map(Number);
+const T={y:p[0],m:p[1]-1,d:p[2]};let Y=T.y,M=T.m;
+function lbl(y,m,d){return DN[new Date(Date.UTC(y,m,d)).getUTCDay()]+' '+new Date(Date.UTC(y,m,d)).getUTCDate()+' '+MN[new Date(Date.UTC(y,m,d)).getUTCMonth()].slice(0,3)}
+function today(){const k=kind(T.y,T.m,T.d),n=kind(T.y,T.m,T.d+1);
+document.getElementById('ts').textContent='TODAY · '+lbl(T.y,T.m,T.d).toUpperCase();
+document.getElementById('tt').innerHTML=k<2?'<em>'+nm(k)+'</em> shift':'<em>Off</em> today';
+document.getElementById('tn').textContent='Tomorrow: '+(n<2?nm(n)+' shift':'Off');}
+function render(){
+document.getElementById('cur').textContent=MN[M].slice(0,3)+' '+Y;
+document.getElementById('mt').textContent=MN[M]+' '+Y;
+let h='';'Sat Sun Mon Tue Wed Thu Fri'.split(' ').forEach(x=>h+='<div class=w>'+x+'</div>');
+const first=new Date(Date.UTC(Y,M,1)).getUTCDay(),off=(first+1)%7,dim=new Date(Date.UTC(Y,M+1,0)).getUTCDate();
+for(let i=0;i<off;i++)h+='<div></div>';let c=[0,0,0];
+for(let d=1;d<=dim;d++){const k=kind(Y,M,d);c[k<2?k:2]++;const t=Y==T.y&&M==T.m&&d==T.d;h+='<div class="d '+(k==0?'m':k==1?'n':'')+(t?' t':'')+'">'+d+'<u></u></div>'}
+g.innerHTML=h;document.getElementById('mc').textContent=c[0]+' morning · '+c[1]+' night · '+c[2]+' off';}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{const t=Y*12+M+ +b.dataset.s;Y=Math.floor(t/12);M=t%12;render()});
+document.getElementById('cur').onclick=()=>{Y=T.y;M=T.m;render()};
+today();render();
+</script>
